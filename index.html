@@ -17,19 +17,26 @@
     <p>Fri frakt på beställningar på över 499kr</p>
   </div>
 
-  <!-- HEADER (Logga, meny och ikoner, gör en hamburgare för mobil) -->
+   <!-- HEADER (Logga, meny och hamburgare för mobil) -->
   <header class="site-header">
     <a href="index.html" class="logo">
-        <img src="images/logo.svg" alt="Kaffeverket logotyp">
+      <img src="images/logo.svg" alt="Kaffeverket logotyp">
     </a>
-    <nav class="site-nav">
+
+    <!-- id="siteNav" gör att JavaScript kan öppna och stänga menyn -->
+    <nav class="site-nav" id="siteNav">
       <ul>
         <li><a href="index.html">Hem</a></li>
-        <li><a href="producter.html">Om oss</a></li>
-        <li><a href="om-oss.html">Kontakt</a></li>
+        <li><a href="produkter.html">Produkter</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
       </ul>
     </nav>
+
+    <!-- Hamburgermeny-knappen (visas på mobil, göms på dator via CSS) -->
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
   </header>
+
+
 
   <main>
     <section class="hero">
