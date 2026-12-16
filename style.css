@@ -1,5 +1,18 @@
 
+/*grundinställningar från rooten*/
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  
+    background-color: #f7f1e8;
+    color:#2B2118
+    font-family: georgia, serif;
+    line-height: 1.5;
+}
+
+.body{}
 
 
 
