@@ -68,8 +68,31 @@ img.{
   border-bottom: 1px solid #D8CFC2;
   z-index: 10;
 }
+/* Denna klass läggs till med JavaScript när man klickar på ☰ */
+.site-nav.open {
+  display: block;
+}
 
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
+.site-nav a {
+  text-decoration: none;
+  color: #2B2118;
+  font-size: 1.1rem;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #2B2118;
+  cursor: pointer;
+}
 
 
 
