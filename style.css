@@ -166,8 +166,13 @@ img {
   max-width: 1200px;
   margin: 0auto;
 }
- /*style alla img i gallery grid /*
+ /*style alla img i gallery grid */
 
+.gallery-grid img {
+width: 100%;
+aspect-ratio: 1 / 1; /*alla bilder kvadratiska för olika strl*/
+object-fit: cover; /*lagom fit skurna*/
+border-radius: 12px; /*rundade hörn på varje bild*/
 
 
 
@@ -212,10 +217,10 @@ img {
     border-left: 1px solid #D8CFC2;
   }
 
-
-
-
+ .gallery-grid {
+    grid-template-columns: repeat(6, 1fr); /* Alla 6 bilder bredvid varandra på dator */
+  }
 
 }
-}
+
 
