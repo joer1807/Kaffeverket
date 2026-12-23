@@ -94,6 +94,16 @@ img {
   cursor: pointer;
 }
 
+/*hero sektionen med bild och text*/
+.hero {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
 
 
 
