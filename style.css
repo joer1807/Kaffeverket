@@ -151,12 +151,14 @@ img {
 }
 /*---------------------------------------------------*/
 
-/*pruktgalleriet för alla 6 bilder*/
+/*produktgalleriet för alla 6 bilder*/
 
 /*root galleriet här först. */
 .product-gallery {
   padding: 16px 24px 48px; 
 }
+
+/*nu kommer grids för alla 6 produkter/*
 
 
 
