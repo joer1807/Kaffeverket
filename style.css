@@ -93,7 +93,7 @@ img {
   color: #2B2118;
   cursor: pointer;
 }
-
+/*---------------------------------------------------*/
 /*hero sektionen med bild och text*/
 .hero {
   position: relative;
@@ -121,7 +121,8 @@ img {
   z-index: 1;
 }
 
-/* klassen benefit raden */
+/*---------------------------------------------------*/
+/* klassen benefit raden root */
 .benefits { 
   padding: 16px 24px 8px;
   background-color: #F7F1E8;
@@ -148,6 +149,19 @@ img {
   padding: 12px 8px;
   border-bottom: 1px solid #D8CFC2; /* Tunt streck under varje punkt på mobil */
 }
+/*---------------------------------------------------*/
+
+/*pruktgalleriet för alla 6 bilder*/
+
+/*root galleriet här först. */
+.product-gallery {
+  padding: 16px 24px 48px; 
+}
+
+
+
+
+
 
 /* Desktop anpassning för skärm större än 768px */
 
@@ -190,7 +204,7 @@ img {
 
 
 
-  
+
 }
 }
 
