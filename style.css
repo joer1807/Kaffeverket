@@ -121,25 +121,32 @@ img {
   z-index: 1;
 }
 
-/*klassen benefit raden*/
+/* klassen benefit raden */
 .benefits { 
-  padding: 24px 16px;
+  padding: 16px 24px 8px;
   background-color: #F7F1E8;
 }
 
-/* klassen för benefits listan/innehållet*/
+/* klassen för benefits listan/innehållet */
 .benefits-list {
-list-style: none;
-display: flex;
-flex-wrap: wrap;
-gap: 16px 24px;
-max-width: 1200px;
-margin: 0 auto;
-font-size: 0.95rem;
-color: #2B2118;
-
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 kolumner på mobil */
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 0.9rem;
+  color: #2B2118;
+  text-align: center;
 }
 
+.benefits-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 4px;
+}
 
 /* Desktop anpassning för skärm större än 768px */
 
@@ -161,6 +168,14 @@ color: #2B2118;
   .site-nav ul {
     flex-direction: row;
     gap: 32px;
+  }
+
+  .benefits-list {
+    grid-template-columns: repeat(6, 1fr); /* 6 kolumner så varje text hamnar rakt över sin bild */
+  }
+
+  .benefits-list li:not(:last-child) {
+    border-right: 1px solid #D8CFC2; /* Tunt lodrätt streck mellan varje punkt */
   }
 
 }
