@@ -172,18 +172,19 @@ img {
   }
 
   /* 6 kolumner för benefits och linjer emellan på dator */
-  .benefits-list {
-    grid-template-columns: repeat(6, 1fr);
+ .benefits-list {
+    grid-template-columns: repeat(6, 1fr); /* 6 kolumner på dator */
+    gap: 16px;
   }
 
-  .benefits-list li:not(:last-child) {
+  .benefits-list li {
+    border-bottom: none; /* Tar bort det vågräta mobil-strecket på dator */
+    padding: 6px 12px;
     border-right: 1px solid #D8CFC2;
-    padding-right: 16px;
   }
 
-  /* 6 kolumner för bildgalleriet på dator */
-  .gallery-grid {
-    grid-template-columns: repeat(6, 1fr);
+  .benefits-list li:first-child {
+    border-left: 1px solid #D8CFC2;
   }
 }
 }
