@@ -112,6 +112,7 @@ img {
   object-position: center;
 }
 
+/*picture elementet som innehåller hero bilden*/
 .hero picture {
   position: absolute;
   inset: 0;
@@ -120,6 +121,24 @@ img {
   z-index: 1;
 }
 
+/*klassen benefit raden*/
+.benefits { 
+  padding: 24px 16px;
+  background-color: #F7F1E8;
+}
+
+/* klassen för benefits listan/innehållet*/
+.benefits-list {
+list-style: none;
+display: flex;
+flex-wrap: wrap;
+gap: 16px 24px;
+max-width: 1200px;
+margin: 0 auto;
+font-size: 0.95rem;
+color: #2B2118;
+
+}
 
 
 /* Desktop anpassning för skärm större än 768px */
