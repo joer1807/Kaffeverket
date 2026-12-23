@@ -158,7 +158,16 @@ img {
   padding: 16px 24px 48px; 
 }
 
-/*nu kommer grids för alla 6 produkter/*
+/*nu kommer grids för alla 6 produkter*/
+.gallery-grid {
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);  /*2 bilder på mobilen här i bredd */
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0auto;
+}
+ /*style alla img i gallery grid /*
+
 
 
 
