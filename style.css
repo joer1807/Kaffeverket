@@ -20,7 +20,7 @@ img {
     display:block; 
 }
 
-/*nu kommer alla sectioner motsvarande mina classer i html*/
+/*nu kommer alla sectioner motsvarande mina klasser i html*/
 
 /*toppbar 1*/
 
@@ -44,7 +44,7 @@ img {
 
 /* min te-blads logga*/
 .logo {
-    font: size 16px;
+    font-size: 16px;
     font-weight: bold;
     text-decoration: none;
     color: #2B2118;
@@ -97,5 +97,27 @@ img {
 
 
 
-<!--Desktop anpassning för skärm större än 768px-->
+/* Desktop anpassning för skärm större än 768px */
+
+@media (min-width: 768px) {
+
+.menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    width: auto;
+    background-color: transparent;
+    padding: 0;
+    border: none;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+}
 
