@@ -10,12 +10,12 @@
 
 body{
     background-color: #f7f1e8;
-    color:#2B2118
+    color:#2B2118;
     font-family: georgia, serif;
     line-height: 1.5;
 }
 
-img.{
+img {
     max-width: 100%;
     display:block; 
 }
@@ -34,7 +34,7 @@ img.{
 }
 
 .site-header {
-    display: flex 
+    display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px 24px;
