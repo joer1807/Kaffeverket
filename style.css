@@ -46,17 +46,19 @@ img {
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px; /* Lagom avstånd mellan tebladen och texten */
-  font-size: 16px;
-  font-weight: bold;
+  gap: 6px;
   text-decoration: none;
-  color: #2B2118;
+  min-width: 0; /* Tillåter loggan att krympa i flexbox så den aldrig krockar */
+  max-width: calc(100% - 48px);
 }
 
+/* plats i headern för loggan på mobil */
 .logo img {
-  height: 36px; 
+  height: 20px; /* 20px gör att hela bredden får gott om plats bredvid ☰ på mobil */
   width: auto;
+  min-width: 0;
 }
+
 
 /*kaffeverkets logga här*/
 
@@ -72,6 +74,13 @@ img {
   align-items: center;
   gap: 8px; /* Lagom avstånd mellan tebladen och texten */
   text-decoration: none;
+  max-width: calc(100% - 48px); /* Lämnar alltid plats åt hamburgarknappen */
+}
+
+/* plats i headern för loggan på mobil */
+.logo img {
+  height: 24px; /* Mindre höjd på mobil så den inte krockar med hamburgaren */
+  width: auto;
 }
 
 
@@ -233,15 +242,15 @@ font-size: 0.95rem;
 margin-bottom: 20px;
 line-height: 1.5;
 }
-
 .btn-light {
-display: inline-block;
-background-color: #f7f1e8;
-text-decoration: none;
-padding: 10px 24px;
-border-radius: 4px;
-font-weight: bold;
-font-size: 0.95rem;
+  display: inline-block;
+  background-color: #f7f1e8; /* bakgrunden på skylten */
+  color: #2b2118;            /* Mörkbrun textfärg  */
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.95rem;
 }
 /* hover över knappen se alla priser*/
 .btn-light:hover {
