@@ -42,12 +42,20 @@ img {
 }
 
 
-/* min te-blads logga*/
+/* min te-blads logga och Kaffeverket i headern */
 .logo {
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #2B2118;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Lagom avstånd mellan tebladen och texten */
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #2B2118;
+}
+
+.logo img {
+  height: 36px; 
+  width: auto;
 }
 
 /*kaffeverkets logga här*/
@@ -58,11 +66,14 @@ img {
   </a>
 </div>
 
-/*plats i headern för loggan*/
-.logo img {
-    height: 40px;
-    width: auto;
+/*plats i headern för loggan o kaffevereket*/
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Lagom avstånd mellan tebladen och texten */
+  text-decoration: none;
 }
+
 
 /* Mobilmeny (dold tills man klickar på hamburgaren) */
 .site-nav {
@@ -331,7 +342,7 @@ font-size: 0.95rem;
 
 /*---------------------------------------------------*/
 
-/*footer styling börjar här*/
+/* footer styling börjar här */
 .site-footer {
   background-color: #efe6d8;
   color: #2b2118;
@@ -346,17 +357,22 @@ font-size: 0.95rem;
   gap: 32px;
 }
 
-.footer-brand img {
-  height: 48px;
+/* Staplar texten Kaffeverket och teblads-ikonen centrerat under varandra */
+.footer-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-logo img {
+  height: 36px;
   width: auto;
 }
-/*kaffeverkets logga här*/
 
-<div class="footer-brand">
-  <a href="index.html">
-    <img src="images/Kaffeverket.svg" alt="Kaffeverket logotyp">
-  </a>
-</div>
+.footer-logo .footer-icon {
+  height: 44px;
+}
 
 .footer-links h3,
 .footer-social h3 {
@@ -384,6 +400,7 @@ font-size: 0.95rem;
 .social-links a:hover {
   text-decoration: underline;
 }
+
 
 
 
