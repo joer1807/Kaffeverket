@@ -188,10 +188,11 @@ img {
 /*root för featured.products*/
 
 .featured-products {
-  padding: 0 24px 48px;
+  padding: 16px 16px 48px;
 }
 
 .featured-box {
+width: 100%;
 background-color:#bfa393;
 color: #ffffff;
 border-radius: 12px; 
@@ -200,6 +201,7 @@ display: flex;
 flex-direction: column;  /*texten över och bilderna under på morbilen*/
 gap: 24px;
 }
+
 /*texten h2 i featured*/
 .featured-text h2 {
   font-size: 1.4rem;
