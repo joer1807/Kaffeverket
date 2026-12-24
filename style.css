@@ -134,7 +134,7 @@ img {
   display: grid;
   grid-template-columns: 1fr; /* 1 kolumn på mobil */
   gap: 16px;
-  max-width: 1200px;
+  width: 100%; 
   margin: 0 auto;
   font-size: 0.9rem;
   color: #2B2118;
@@ -163,7 +163,7 @@ img {
   display: grid;
   grid-template-columns: repeat(2, 1fr); /* 2 bilder på mobilen här i bredd */
   gap: 16px;
-  max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -178,7 +178,7 @@ img {
 .gallery-grid picture {   /*picture kommer direkt från html taggen picture*/
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;  /*korten högre och bredare*/
+  aspect-ratio: 3 / 4;  /*korten högre och bredare*/
   border-radius: 12px;
   overflow: hidden;
 }
