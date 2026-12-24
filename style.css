@@ -1,0 +1,489 @@
+
+/*grundinställningar från rooten*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  
+}
+
+body{
+    background-color: #f7f1e8;
+    color:#2B2118;
+    font-family: georgia, serif;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    display:block; 
+}
+
+/*nu kommer alla sectioner motsvarande mina klasser i html*/
+
+/*toppbar 1*/
+
+.topbar {
+    background-color: #6B7356;
+    color: #1A1A1A;
+    text-align: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    position: relative;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    position: relative;
+}
+
+
+/* min te-blads logga och Kaffeverket i headern */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  min-width: 0; /* Tillåter loggan att krympa i flexbox så den aldrig krockar */
+  max-width: calc(100% - 48px);
+}
+
+/* plats i headern för loggan på mobil */
+.logo img {
+  height: 20px; /* 20px gör att hela bredden får gott om plats bredvid ☰ på mobil */
+  width: auto;
+  min-width: 0;
+}
+
+
+/*kaffeverkets logga här*/
+
+<div class="footer-brand">
+  <a href="index.html">
+    <img src="images/Kaffeverket.svg" alt="Kaffeverket logotyp">
+  </a>
+</div>
+
+/*plats i headern för loggan o kaffevereket*/
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Lagom avstånd mellan tebladen och texten */
+  text-decoration: none;
+  max-width: calc(100% - 48px); /* Lämnar alltid plats åt hamburgarknappen */
+}
+
+/* plats i headern för loggan på mobil */
+.logo img {
+  height: 24px; /* Mindre höjd på mobil så den inte krockar med hamburgaren */
+  width: auto;
+}
+
+
+/* Mobilmeny (dold tills man klickar på hamburgaren) */
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #F7F1E8;
+  padding: 20px 24px;
+  border-bottom: 1px solid #D8CFC2;
+  z-index: 10;
+}
+/* Denna klass läggs till med JavaScript när man klickar på ☰ */
+.site-nav.open {
+  display: block;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: #2B2118;
+  font-size: 1.1rem;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #2B2118;
+  cursor: pointer;
+}
+/*---------------------------------------------------*/
+/*hero sektionen med bild och text*/
+.hero {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/*hero bild*/
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/*picture elementet som innehåller hero bilden*/
+.hero picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/*---------------------------------------------------*/
+/* klassen benefit raden root */
+.benefits { 
+  padding: 16px 24px 8px;
+  background-color: #F7F1E8;
+}
+
+/* klassen för benefits listan/innehållet */
+.benefits-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr; /* 1 kolumn på mobil */
+  gap: 16px;
+  width: 100%; 
+  margin: 0 auto;
+  font-size: 0.9rem;
+  color: #2B2118;
+  text-align: center;
+}
+
+.benefits-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-bottom: 1px solid #D8CFC2; /* Tunt streck under varje punkt på mobil */
+}
+/*---------------------------------------------------*/
+
+/* produktgalleriet för alla 6 bilder */
+
+/* root galleriet här först. */
+.product-gallery {
+  padding: 16px 16px 48px; 
+} 
+
+/* nu kommer grids för alla 6 produkter */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 bilder på mobilen här i bredd */
+  gap: 16px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* style alla img i gallery grid */
+.gallery-grid img {
+  width: 100%;
+  height: 100%; /* Tvingar smala bilder som prod4 att fylla hela kvadraten */
+  aspect-ratio: 4 / 5; /* alla bilders strl */
+  object-fit: cover; /* lagom fit skurna */
+  border-radius: 12px; /* rundade hörn på varje bild */
+}
+.gallery-grid picture {   /*picture kommer direkt från html taggen picture*/
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;  /*korten högre och bredare*/
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/*---------------------------------------------------*/
+/*beiga feature-grid kommer nu*/
+/*root för featured.products*/
+
+.featured-products {
+  padding: 16px 16px 48px;
+}
+
+.featured-box {
+width: 100%;
+background-color:#bfa393;
+color: #ffffff;
+border-radius: 12px; 
+padding: 23px 24px;
+display: flex;
+flex-direction: column;  /*texten över och bilderna under på morbilen*/
+gap: 24px;
+}
+
+/*texten h2 i featured*/
+.featured-text h2 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+  /*texten i p stycket*/
+.featured-text p {
+font-size: 0.95rem;
+margin-bottom: 20px;
+line-height: 1.5;
+}
+.btn-light {
+  display: inline-block;
+  background-color: #f7f1e8; /* bakgrunden på skylten */
+  color: #2b2118;            /* Mörkbrun textfärg  */
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+/* hover över knappen se alla priser*/
+.btn-light:hover {
+  background-color: #e6ddd0;
+}
+
+/*ställer in gridsen i boxen*/
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2x2 bilder på mobil */
+  gap: 16px;
+}
+
+/*pictures och img ställs in här*/
+.featured-grid picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff; /* Vit bakgrund bakom frilagda bilder */
+}
+
+.featured-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/*---------------------------------------------------*/
+/*CTA-banner med växt kommer här*/
+
+.CTA {
+  padding: 0 16px 48px;
+}
+
+.cta-banner {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cta-banner picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.cta-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  padding: 0 20px;
+}
+
+.cta-content h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.btn-accent {
+  display: inline-block;
+  background-color: #bfa393;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 28px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.btn-accent:hover {
+  background-color: #a88b7a;
+}
+
+/*---------------------------------------------------*/
+
+/* footer styling börjar här */
+.site-footer {
+  background-color: #efe6d8;
+  color: #2b2118;
+  padding: 40px 24px;
+  border-top: 1px solid #d8cfc2;
+}
+
+.footer-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+/* Staplar texten Kaffeverket och teblads-ikonen centrerat under varandra */
+.footer-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-logo img {
+  height: 36px;
+  width: auto;
+}
+
+.footer-logo .footer-icon {
+  height: 44px;
+}
+
+.footer-links h3,
+.footer-social h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #2b2118;
+}
+
+.footer-links ul,
+.social-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a,
+.social-links a {
+  text-decoration: none;
+  color: #2b2118;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover,
+.social-links a:hover {
+  text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+
+/* Desktop anpassning för skärm större än 768px */
+
+@media (min-width: 768px) {
+
+.menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    width: auto;
+    background-color: transparent;
+    padding: 0;
+    border: none;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  /* 6 kolumner för benefits och linjer emellan på dator */
+ .benefits-list {
+    grid-template-columns: repeat(6, 1fr); /* 6 kolumner på dator */
+    gap: 16px;
+  }
+
+  .benefits-list li {
+    border-bottom: none; /* Tar bort det vågräta mobil-strecket på dator */
+    padding: 6px 12px;
+    border-right: 1px solid #D8CFC2;
+  }
+
+  .benefits-list li:first-child {
+    border-left: 1px solid #D8CFC2;
+  }
+
+ .gallery-grid {
+    grid-template-columns: repeat(6, 1fr); /* Alla 6 bilder bredvid varandra på dator */
+  }
+
+  /*feature grid för stor skärm*/
+
+  .featured-box {
+    flex-direction: row; /* Text till vänster, bilder till höger på dator */
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 40px;
+    gap: 32px;
+  }
+
+  .featured-text {
+    flex: 1;
+  }
+
+  .featured-grid {
+    flex: 2.2;
+    grid-template-columns: repeat(4, 1fr); /* Alla 4 bilderna bredvid varandra */
+  }
+  
+  /*footer för stor skärm*/
+.footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+}
+
+

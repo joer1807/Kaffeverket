@@ -1,21 +1,222 @@
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaffeverket</title>
-    <link rel="stylesheet" href="style.css"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaffeverket</title>
+  <link rel="stylesheet" href="style.css">
+
+
 </head>
 
 
 <body>
 
+  <!-- 1. TOPPBAR -->
+  <div class="topbar">
+    <p>Fri frakt på beställningar på över 499kr</p>
+  </div>
+
+   <!-- HEADER (Logga, meny och hamburgare för mobil) -->
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.svg" alt="Kaffeverket ikon">
+      <img src="images/Kaffeverket.svg" alt="Kaffeverket utskrivet som namn">
+    </a>
+
+
+    <!-- id="siteNav" gör att JavaScript kan öppna och stänga menyn -->
+    <nav class="site-nav" id="siteNav">
+      <ul>
+        <li><a href="index.html">Hem</a></li>
+        <li><a href="produkter.html">Produkter</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hamburgermeny-knappen (visas på mobil, göms på dator via CSS) -->
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+  </header>
+
+
+
+  <main>
+    <section class="hero">
+      <picture class="hero-img">
+        <source srcset="images/kaffehero.webp" type="image/webp">
+        <img src="images/kaffehero.jpg" alt="rykande gott kaffe i en kopp" class="hero-img">
+
+      </picture>
+    </section>
+
+   <section class="benefits"> 
+      <ul class="benefits-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Hög kvalitet</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span>Ekologiskt</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>Smakupplevelse</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          <span>Snabb leverans</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span>Personlig service</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+          <span>Prisvärt</span>
+        </li>
+      </ul>
+    </section>
+
+    <!--hela översta galleriet med produkter-->
+    <section class="product-gallery">
+      <div class="gallery-grid">
+        <picture>
+          <!-- 1. filen är av formatet WebP (behöver då INGEN alt-text) -->
+          <source srcset="images/prod1.webp" type="image/webp">
+          <img src="images/prod1.jpg" alt="Espressomaskin">
+
+        </picture>
+        <picture>
+          <source srcset="images/prod2.webp" type="image/webp">
+          <img src="images/prod2.jpg" alt="Glas-bryggare för kaffe">
+        </picture>
+
+        <picture>
+          <source srcset="images/prod3.webp" type="image/webp">
+          <img src="images/prod3.jpg" alt="Handbryggt kaffe för filter">
+        </picture>
+
+        <picture>
+          <source srcset="images/prod4.webp" type="image/webp">
+          <img src="images/prod4.jpg" alt="kryddad kaffedoft">
+        </picture>
+
+        <picture>
+          <source srcset="images/prod5.webp" type="image/webp">
+          <img src="images/prod5.jpg" alt="mjölkskummare">
+        </picture>
+
+        <picture>
+          <source srcset="images/prod6.webP" type="image/webp">
+          <img src="images/prod6.jpg" alt="expressokaffe med kapslar">
+        </picture>
+      </div>
+    </section>
+
+      <!--galleriet nedre i faeture grid-->
+      <section class="featured-products">
+        <div class="featured-box">
+          <div class="featured-text">
+            <h2> Smakupplevelser utöver det vanliga.</h2>
+            <p> Upptäck vårt handplockade sortiment av te och kaffe- med smak i fokus.</p>
+            <a href="produkter.html" class="btn-light">Se alla priser</a>
+          </div>
+
+          <div class="featured-grid">
+            <picture>
+              <source srcset="images/tepåsarfrilagda.webp" type="image/webp">
+              <img src="images/tepåsarfrilagda.png" alt="gott färskt te i påse">
+            </picture>
+
+            <picture>
+              <source srcset="images/nymaltkaffe.webp" type="image/webp">
+              <img src="images/nymaltkaffe.jpeg" alt="Nymalt kaffe i en skål">
+            </picture>
+
+            <picture>
+              <source srcset="images/teburkfrilagda.webp" type="image/webp">
+              <img src="images/teburkfrilagda.png" alt="teburkar i plåt">
+            </picture>
+
+            <picture>
+              <source srcset="images/lattemugg.webp" type="image/webp">
+              <img src="images/lattemugg.jpeg" alt="hög kopp för kaffelatte i lila färg">
+            </picture>
+
+          </div>
+        </div>
+      </section>
+
+
+<!--cta står för call to action, anv gör något-->
+        <section class="CTA">
+      <div class="cta-banner">
+        <picture>
+          <source srcset="images/hero-vaxt.webp" type="image/webp">
+          <img src="images/hero-vaxt.jpg" alt="Gröna växter" class="cta-img">
+        </picture>
+
+        <div class="cta-content">
+          <h2>Få inspiration och erbjudanden</h2>
+          <a href="#" class="btn-accent">Prenumerera</a>
+        </div>
+      </div>
+    </section>
+
+      </section>
+
+
+  </main>
+
+    <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="images/Kaffeverket.svg" alt="Kaffeverket">
+          <img src="images/logo.svg" alt="Kaffeverket ikon" class="footer-icon">
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Snabblänkar</h3>
+        <ul>
+          <li><a href="produkter.html">Kaffe</a></li>
+          <li><a href="produkter.html">Te</a></li>
+          <li><a href="produkter.html">Tillbehör</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Kundservice</h3>
+        <ul>
+          <li><a href="#">Vanliga frågor</a></li>
+          <li><a href="#">Leverans och frakt</a></li>
+          <li><a href="#">Returer</a></li>
+          <li><a href="#">Kontakta oss</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h3>Följ oss</h3>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
 
 
 
 
 
-    
+  <script src="script.js"> defer</script>
+
 </body>
+
 </html>
