@@ -183,6 +183,82 @@ img {
   overflow: hidden;
 }
 
+/*---------------------------------------------------*/
+/*beiga feature-grid kommer nu*/
+/*root för featured.products*/
+
+.featured-products {
+  padding: 0 24px 48px;
+}
+
+.featured-box {
+background-color:#bfa393;
+color: #ffffff;
+border-radius: 12px; 
+padding: 23px 24px;
+display: flex;
+flex-direction: column;  /*texten över och bilderna under på morbilen*/
+gap: 24px;
+}
+/*texten h2 i featured*/
+.featured-text h2 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+  /*texten i p stycket*/
+.featured-text p {
+font-size: 0.95rem;
+margin-bottom: 20px;
+line-height: 1.5;
+}
+
+.btn-light {
+display: inline-block;
+background-color: #f7f1e8;
+text-decoration: none;
+padding: 10px 24px;
+border-radius: 4px;
+font-weight: bold;
+font-size: 0.95rem;
+}
+/* hover över knappen se alla priser*/
+.btn-light:hover {
+  background-color: #e6ddd0;
+}
+
+/*ställer in gridsen i boxen*/
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2x2 bilder på mobil */
+  gap: 16px;
+}
+
+/*pictures och img ställs in här*/
+.featured-grid picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff; /* Vit bakgrund bakom frilagda bilder */
+}
+
+.featured-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+
+
+
+
+
+
+
 
 
 /* Desktop anpassning för skärm större än 768px */
