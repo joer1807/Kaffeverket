@@ -50,6 +50,14 @@ img {
     color: #2B2118;
 }
 
+/*kaffeverkets logga här*/
+
+<div class="footer-brand">
+  <a href="index.html">
+    <img src="images/Kaffeverket.svg" alt="Kaffeverket logotyp">
+  </a>
+</div>
+
 /*plats i headern för loggan*/
 .logo img {
     height: 40px;
@@ -321,6 +329,8 @@ font-size: 0.95rem;
   background-color: #a88b7a;
 }
 
+/*---------------------------------------------------*/
+
 /*footer styling börjar här*/
 .site-footer {
   background-color: #efe6d8;
@@ -340,6 +350,13 @@ font-size: 0.95rem;
   height: 48px;
   width: auto;
 }
+/*kaffeverkets logga här*/
+
+<div class="footer-brand">
+  <a href="index.html">
+    <img src="images/Kaffeverket.svg" alt="Kaffeverket logotyp">
+  </a>
+</div>
 
 .footer-links h3,
 .footer-social h3 {
