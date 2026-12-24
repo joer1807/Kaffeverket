@@ -155,7 +155,7 @@ img {
 
 /* root galleriet här först. */
 .product-gallery {
-  padding: 16px 24px 48px; 
+  padding: 16px 16px 48px; 
 } 
 
 /* nu kommer grids för alla 6 produkter */
@@ -163,7 +163,7 @@ img {
   display: grid;
   grid-template-columns: repeat(2, 1fr); /* 2 bilder på mobilen här i bredd */
   gap: 16px;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
@@ -171,14 +171,14 @@ img {
 .gallery-grid img {
   width: 100%;
   height: 100%; /* Tvingar smala bilder som prod4 att fylla hela kvadraten */
-  aspect-ratio: 1 / 1; /* alla bilder kvadratiska för olika strl */
+  aspect-ratio: 4 / 5; /* alla bilders strl */
   object-fit: cover; /* lagom fit skurna */
   border-radius: 12px; /* rundade hörn på varje bild */
 }
 .gallery-grid picture {   /*picture kommer direkt från html taggen picture*/
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;  /*korten högre och bredare*/
   border-radius: 12px;
   overflow: hidden;
 }
