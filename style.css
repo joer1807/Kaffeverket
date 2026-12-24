@@ -303,6 +303,25 @@ font-size: 0.95rem;
     grid-template-columns: repeat(6, 1fr); /* Alla 6 bilder bredvid varandra på dator */
   }
 
+  /*feature grid för stor skärm*/
+
+  .featured-box {
+    flex-direction: row; /* Text till vänster, bilder till höger på dator */
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 40px;
+    gap: 32px;
+  }
+
+  .featured-text {
+    flex: 1;
+  }
+
+  .featured-grid {
+    flex: 2.2;
+    grid-template-columns: repeat(4, 1fr); /* Alla 4 bilderna bredvid varandra */
+  }
+
 }
 
 
