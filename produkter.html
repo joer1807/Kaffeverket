@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<!-- =========================================================
+     HEAD: Sidans inställningar, titel i webbläsarfliken & CSS
+     ========================================================= -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produkter – Kaffeverket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =========================================================
+       1. TOPPBAR: Informationsremsan längst upp på sidan
+       ========================================================= -->
+  <div class="topbar">
+    <p>Fri frakt på beställningar på över 499kr</p>
+  </div>
+
+  <!-- =========================================================
+       2. HEADER: Logotyp, huvudmeny, ikoner och mobilknapp
+       ========================================================= -->
+  <header class="site-header">
+    <!-- Logga som länkar tillbaka till startsidan -->
+    <a href="index.html" class="logo">
+      <img src="images/logo.svg" alt="Kaffeverket ikon">
+      <img src="images/Kaffeverket.svg" alt="Kaffeverket utskrivet som namn">
+    </a>
+
+    <!-- Huvudmeny (id="siteNav" styrs av JavaScript på mobil) -->
+    <nav class="site-nav" id="siteNav">
+      <ul>
+        <li><a href="index.html">Hem</a></li>
+        <li><a href="produkter.html#kaffe">Kaffe</a></li>
+        <li><a href="produkter.html#te">Te</a></li>
+        <li><a href="produkter.html#tillbehor">Tillbehör</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+      </ul>
+    </nav>
+
+    <!-- Ikoner för Sök, Konto, Varukorg + Hamburgare för mobil -->
+    <div class="header-actions">
+      <a href="produkter.html" class="icon-btn" aria-label="Sök produkter">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+
+      <a href="om-oss.html" class="icon-btn" aria-label="Mitt konto">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+
+      <a href="produkter.html" class="icon-btn" aria-label="Varukorg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      </a>
+
+      <!-- Hamburgarknapp (visas bara på mobilskärm) -->
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. MAIN: Huvudinnehållet på produktkatalog-sidan
+       ========================================================= -->
+  <main class="catalog-page">
+
+    <!-- Introduktionsrubrik överst på katalogsidan -->
+    <section class="catalog-header">
+      <h1>Vårt sortiment</h1>
+      <p>Utforska våra 6 utvalda produkter – från smakrikt kaffe till maskiner och bryggtillbehör.</p>
+    </section>
+
+    <!-- KATEGORI 1: KAFFE (prod3 & prod6) -->
+    <section id="kaffe" class="catalog-section">
+      <h2>Kaffe</h2>
+
+      <div class="product-grid">
+
+        <!-- Produkt 3: Bryggkaffe -->
+        <article class="product-card">
+          <a href="produkt-3.html">
+            <picture>
+              <source srcset="images/prod3.webp" type="image/webp">
+              <img src="images/prod3.jpg" alt="Bryggkaffe">
+            </picture>
+            <div class="product-info">
+              <h3>Bryggkaffe</h3>
+              <p class="product-desc">Mellanrostat och välbalanserat bryggkaffe för en mjuk och fyllig kopp.</p>
+              <p class="product-price">119 kr</p>
+              <span class="btn-card">Visa produkt</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Produkt 6: Nespressokaffe -->
+        <article class="product-card">
+          <a href="produkt-6.html">
+            <picture>
+              <source srcset="images/prod6.webP" type="image/webp">
+              <img src="images/prod6.jpg" alt="Nespressokaffe i kapslar">
+            </picture>
+            <div class="product-info">
+              <h3>Nespressokaffe</h3>
+              <p class="product-desc">Fylligt och intensivt kaffe i praktiska kapslar kompatibla med Nespressomaskin.</p>
+              <p class="product-price">99 kr</p>
+              <span class="btn-card">Visa produkt</span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- KATEGORI 2: MASKINER & TILLBEHÖR (prod1, prod2, prod4 & prod5) -->
+    <section id="tillbehor" class="catalog-section">
+      <h2>Maskiner &amp; Tillbehör</h2>
+
+      <div class="product-grid">
+
+        <!-- Produkt 1: Nespressomaskin -->
+        <article class="product-card">
+          <a href="produkt-1.html">
+            <picture>
+              <source srcset="images/prod1.webp" type="image/webp">
+              <img src="images/prod1.jpg" alt="Nespressomaskin">
+            </picture>
+            <div class="product-info">
+              <h3>Nespressomaskin</h3>
+              <p class="product-desc">Kompakt och smidig nespressomaskin för fyllig espresso med ett knapptryck.</p>
+              <p class="product-price">1 499 kr</p>
+              <span class="btn-card">Visa produkt</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Produkt 2: Kaffebryggare i glas -->
+        <article class="product-card">
+          <a href="produkt-2.html">
+            <picture>
+              <source srcset="images/prod2.webp" type="image/webp">
+              <img src="images/prod2.jpg" alt="Kaffebryggare i glas">
+            </picture>
+            <div class="product-info">
+              <h3>Kaffebryggare i glas</h3>
+              <p class="product-desc">Stilren kaffebryggare i värmetåligt glas för ren och fyllig bryggning.</p>
+              <p class="product-price">349 kr</p>
+              <span class="btn-card">Visa produkt</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Produkt 4: Kaffediffuser -->
+        <article class="product-card">
+          <a href="produkt-4.html">
+            <picture>
+              <source srcset="images/prod4.webp" type="image/webp">
+              <img src="images/prod4.jpg" alt="Kaffediffuser med doftstickor">
+            </picture>
+            <div class="product-info">
+              <h3>Kaffediffuser</h3>
+              <p class="product-desc">Stilren doftspridare med doftstickor som fyller hemmet med varm doft av nyrostat kaffe.</p>
+              <p class="product-price">229 kr</p>
+              <span class="btn-card">Visa produkt</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Produkt 5: Mjölkskummare -->
+        <article class="product-card">
+          <a href="produkt-5.html">
+            <picture>
+              <source srcset="images/prod5.webp" type="image/webp">
+              <img src="images/prod5.jpg" alt="Mjölkskummare">
+            </picture>
+            <div class="product-info">
+              <h3>Mjölkskummare</h3>
+              <p class="product-desc">Vispar silkeslent och krämigt mjölkskum till latte och cappuccino på några sekunder.</p>
+              <p class="product-price">249 kr</p>
+              <span class="btn-card">Visa produkt</span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       4. FOOTER: Sidfot med logga, snabblänkar, kundservice & socialt
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="images/Kaffeverket.svg" alt="Kaffeverket">
+          <img src="images/logo.svg" alt="Kaffeverket ikon" class="footer-icon">
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Snabblänkar</h3>
+        <ul>
+          <li><a href="produkter.html#kaffe">Kaffe</a></li>
+          <li><a href="produkter.html#te">Te</a></li>
+          <li><a href="produkter.html#tillbehor">Tillbehör</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Kundservice</h3>
+        <ul>
+          <li><a href="#">Vanliga frågor</a></li>
+          <li><a href="#">Leverans och frakt</a></li>
+          <li><a href="#">Returer</a></li>
+          <li><a href="#">Kontakta oss</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h3>Följ oss</h3>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5. JAVASCRIPT: Kopplar in hamburgermenyn
+       ========================================================= -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>
