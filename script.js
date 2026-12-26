@@ -19,19 +19,21 @@ function saveCart() {  //sparar i webbläsaren om ngt ändras i varukorgen//
 }
 
 // Skapar varukorgspanelen och räknaren på ikonen automatiskt på alla sidor
-function initCart() {
+function initCart() {       // Letar upp varukorgsikonen i headern via dess aria-label//
   const cartIconLink = document.querySelector('a[aria-label="Varukorg"]');
-  if (cartIconLink) {
-    cartIconLink.style.position = "relative";
-    const badge = document.createElement("span");
-    badge.id = "cartCount";
+  if (cartIconLink) {   // Om ikonen hittas på sidan//
+    cartIconLink.style.position = "relative";    // Gör ikonen till referenspunkt så att siffran kan placeras i övre högra hörnet//
+    const badge = document.createElement("span");   // Skapar en liten rund bricka (<span>) som visar antal varor i varukorgen//
+    badge.id = "cartCount";    // Lägger in räknebrickan inuti varukorgslänken//
     badge.className = "cart-badge";
     badge.textContent = "0";
     cartIconLink.appendChild(badge);
 
+
+    // Lyssnar efter klick på varukorgsikonen
     cartIconLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      openCart();
+      e.preventDefault();   // Hindrar länken från att hoppa till produkter.html
+      openCart();   // Öppnar istället varukorgens sidopanel
     });
   }
 
