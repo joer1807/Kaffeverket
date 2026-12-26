@@ -18,26 +18,42 @@
     <p>Fri frakt på beställningar på över 499kr</p>
   </div>
 
-   <!-- HEADER (Logga, meny och hamburgare för mobil) -->
-  <header class="site-header">
-    <a href="index.html" class="logo">
-      <img src="images/logo.svg" alt="Kaffeverket ikon">
-      <img src="images/Kaffeverket.svg" alt="Kaffeverket utskrivet som namn">
+   <!-- HEADER (Logga, meny, ikoner och hamburgare för mobil) -->
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <img src="images/logo.svg" alt="Kaffeverket ikon">
+    <img src="images/Kaffeverket.svg" alt="Kaffeverket utskrivet som namn">
+  </a>
+
+  <!-- id="siteNav" gör att JavaScript kan öppna och stänga menyn -->
+  <nav class="site-nav" id="siteNav">
+    <ul>
+      <li><a href="index.html">Hem</a></li>
+      <li><a href="produkter.html#kaffe">Kaffe</a></li>
+      <li><a href="produkter.html#te">Te</a></li>
+      <li><a href="produkter.html#tillbehor">Tillbehör</a></li>
+      <li><a href="om-oss.html">Om oss</a></li>
+    </ul>
+  </nav>
+
+  <!-- Symboler för Sök, Konto och Varukorg + Hamburgare -->
+  <div class="header-actions">
+    <a href="produkter.html" class="icon-btn" aria-label="Sök produkter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
     </a>
 
+    <a href="om-oss.html" class="icon-btn" aria-label="Mitt konto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </a>
 
-    <!-- id="siteNav" gör att JavaScript kan öppna och stänga menyn -->
-    <nav class="site-nav" id="siteNav">
-      <ul>
-        <li><a href="index.html">Hem</a></li>
-        <li><a href="produkter.html">Produkter</a></li>
-        <li><a href="om-oss.html">Om oss</a></li>
-      </ul>
-    </nav>
+    <a href="produkter.html" class="icon-btn" aria-label="Varukorg">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+    </a>
 
     <!-- Hamburgermeny-knappen (visas på mobil, göms på dator via CSS) -->
     <button type="button" class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
-  </header>
+  </div>
+</header>
 
 
 
