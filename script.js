@@ -1,6 +1,6 @@
 "use strict";
 
-// 1. HAMBURGERMENY (Din befintliga kod)
+// HAMBURGERMENY 
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
 
