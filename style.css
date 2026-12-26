@@ -2,22 +2,21 @@
 /*grundinställningar från rooten*/
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body{
-    background-color: #f7f1e8;
-    color:#2B2118;
-    font-family: georgia, serif;
-    line-height: 1.5;
+body {
+  background-color: #f7f1e8;
+  color: #2B2118;
+  font-family: georgia, serif;
+  line-height: 1.5;
 }
 
 img {
-    max-width: 100%;
-    display:block; 
+  max-width: 100%;
+  display: block;
 }
 
 /*nu kommer alla sectioner motsvarande mina klasser i html*/
@@ -25,22 +24,21 @@ img {
 /*toppbar 1*/
 
 .topbar {
-    background-color: #6B7356;
-    color: #1A1A1A;
-    text-align: center;
-    justify-content: space-between;
-    padding: 16px 24px;
-    position: relative;
+  background-color: #6B7356;
+  color: #1A1A1A;
+  text-align: center;
+  padding: 16px 24px;
+  position: relative;
 }
 
 .site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 24px;
-    position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  position: relative;
 }
-
 
 /* min te-blads logga och Kaffeverket i headern */
 .logo {
@@ -49,40 +47,30 @@ img {
   gap: 6px;
   text-decoration: none;
   min-width: 0; /* Tillåter loggan att krympa i flexbox så den aldrig krockar */
-  max-width: calc(100% - 48px);
 }
 
 /* plats i headern för loggan på mobil */
 .logo img {
-  height: 20px; /* 20px gör att hela bredden får gott om plats bredvid ☰ på mobil */
+  height: 20px; /* 20px gör att hela bredden får gott om plats bredvid ikonerna och ☰ på mobil */
   width: auto;
   min-width: 0;
 }
 
-
-/*kaffeverkets logga här*/
-
-<div class="footer-brand">
-  <a href="index.html">
-    <img src="images/Kaffeverket.svg" alt="Kaffeverket logotyp">
-  </a>
-</div>
-
-/*plats i headern för loggan o kaffevereket*/
-.logo {
+/* Symboler för Sök, Konto och Varukorg + Hamburgare */
+.header-actions {
   display: flex;
   align-items: center;
-  gap: 8px; /* Lagom avstånd mellan tebladen och texten */
+  gap: 12px;
+  flex-shrink: 0; /* Gör att ikonerna aldrig trycks ihop */
+}
+
+.icon-btn {
+  color: #2B2118;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  max-width: calc(100% - 48px); /* Lämnar alltid plats åt hamburgarknappen */
 }
-
-/* plats i headern för loggan på mobil */
-.logo img {
-  height: 24px; /* Mindre höjd på mobil så den inte krockar med hamburgaren */
-  width: auto;
-}
-
 
 /* Mobilmeny (dold tills man klickar på hamburgaren) */
 .site-nav {
@@ -96,6 +84,7 @@ img {
   border-bottom: 1px solid #D8CFC2;
   z-index: 10;
 }
+
 /* Denna klass läggs till med JavaScript när man klickar på ☰ */
 .site-nav.open {
   display: block;
@@ -121,6 +110,7 @@ img {
   color: #2B2118;
   cursor: pointer;
 }
+
 /*---------------------------------------------------*/
 /*hero sektionen med bild och text*/
 .hero {
