@@ -1,4 +1,4 @@
-"use strict"
+"use strict";
 
 //menu toggle för hamburgare mobil//
 
