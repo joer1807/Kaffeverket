@@ -586,12 +586,21 @@ line-height: 1.5;
   align-items: start;
 }
 
+.product-detail-img picture {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
 .product-detail-img img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  background-color: #FFFFFF;
+  object-position: center;
 }
 
 .product-detail-info h1 {
