@@ -602,6 +602,14 @@ line-height: 1.5;
   object-fit: cover;
   object-position: center;
 }
+/* Gör så att frilagda bilder (teburkar & tepåsar) aldrig kapas i kanterna */
+.product-card img[src*="teburk"], /*alla bilder vars namn heter..*/
+.product-card img[src*="tepåsar"],
+.product-detail-img img[src*="teburk"],
+.product-detail-img img[src*="tepåsar"] {
+  object-fit: contain;
+  padding: 16px;
+}
 
 .product-detail-info h1 {
   font-size: 2rem;
