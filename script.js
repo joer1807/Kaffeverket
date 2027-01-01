@@ -123,3 +123,24 @@ function changeQty(index, delta) {
   }
   saveCart(); // Sparar och uppdaterar varukorgen
 }
+
+//fri frakt över 400kr//
+// Öppnar sidopanelen för varukorgen
+function openCart() {
+  document.getElementById("cartDrawer").classList.add("open"); // Lägger till klassen "open" så panelen visas
+  document.getElementById("cartOverlay").classList.add("open"); // Visar den mörka bakgrunden
+}
+
+// Stänger sidopanelen för varukorgen
+function closeCart() {
+  document.getElementById("cartDrawer").classList.remove("open"); // Tar bort klassen "open" så panelen döljs
+  document.getElementById("cartOverlay").classList.remove("open"); // Döljer den mörka bakgrunden
+}
+
+// Uppdaterar siffror, produktlista, totalsumma och fri frakt-meddelande
+function updateCartUI() {
+  const badge = document.getElementById("cartCount");
+  const itemsContainer = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  const shippingEl = document.getElementById("freeShippingMsg");
+
