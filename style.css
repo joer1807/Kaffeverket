@@ -434,8 +434,10 @@ line-height: 1.5;
 
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr; /* 1 kolumn på mobil */
+  grid-template-columns: 1fr;
   gap: 24px;
+  max-width: 340px; /* Gör kortet lagom brett på mobil så det inte blir gigantiskt */
+  margin: 0 auto;
 }
 
 .product-card {
@@ -453,7 +455,6 @@ line-height: 1.5;
   box-shadow: 0 8px 20px rgba(43, 33, 24, 0.08);
 }
 
-/* Gäller BARA själva produktlänken (bild + text), inte knapparna längst ner */
 .product-card-link {
   text-decoration: none;
   color: inherit;
@@ -462,11 +463,11 @@ line-height: 1.5;
   flex-grow: 1;
 }
 
-/* Håller bilden i ett fast format så den aldrig blir för hög */
+/* Stående bildformat (4/5) så att hela kaffebryggaren syns utan att kapas */
 .product-card picture {
   display: block;
   width: 100%;
-  height: 220px; /* Fast höjd som gör alla produktbilder exakt lika stora */
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background-color: #F7F1E8;
 }
@@ -475,6 +476,7 @@ line-height: 1.5;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 
@@ -962,6 +964,11 @@ line-height: 1.5;
   .featured-grid {
     flex: 2.2;
     grid-template-columns: repeat(4, 1fr); /* Alla 4 bilderna bredvid varandra */
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
   }
 
   /* Footer för stor skärm */
