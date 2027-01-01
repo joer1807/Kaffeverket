@@ -69,6 +69,14 @@ function initCart() {
 document.getElementById("closeCartBTN").addEventListener("click", closeCart);
 document.getElementById("cartOverlay").addEventListener("click", closeCart);
 
+//plus och minusknapparna innuti varukorgen 
+document.getElementById("cartItems").addEventlisterner("click", (e)=> {
+const btn = e.target.closest("button[data-action]"); //kollar vad anv tryckte på
+if (!btn) return;  //om anv trycker annanstans, avbryts functionen. 
+const index = Number(btn.dataset.index); //läser av index varan, vilken vara 
+    const delta = btn.dataset.action === "increase" ? 1 : -1;  //svår!!! öka eller minska, förändring + 1 eller -1. 
+    changeQty(index, delta); //den här skickar med vilken vara + 1 eller-1 till varukorgen. 
+  });
 
 
 
