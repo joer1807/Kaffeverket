@@ -138,7 +138,7 @@ function closeCart() {
 }
 
 // Uppdaterar siffror, produktlista, totalsumma och fri frakt-meddelande
-function updateCartUI() {
+function updateCartUI() { 
   const badge = document.getElementById("cartCount");
   const itemsContainer = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
