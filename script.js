@@ -103,3 +103,4 @@ function initCart() {
 //:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::://
 
 //lägger till en vara i varukorgen eller ökar på om redan finns
+ 
