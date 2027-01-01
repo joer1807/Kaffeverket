@@ -1,6 +1,6 @@
 "use strict";
 
-// HAMBURGERMENY 
+// HAMBURGERMENY, öppna stänger.  
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
 
@@ -10,7 +10,7 @@ if (menuToggle && siteNav) {
   });
 }
 
-// 2. VARUKORG
+// 2. VARUKORGEN
 let cart = JSON.parse(localStorage.getItem("kaffeverketCart")) || [];   //hömtar och spara varukorgen i minnet och gör om texten till json//
 
 function saveCart() {  //sparar i webbläsaren om ngt ändras i varukorgen//
@@ -28,9 +28,9 @@ function initCart() {       // Letar upp varukorgsikonen i headern via dess aria
     badge.className = "cart-badge";
     badge.textContent = "0";
     cartIconLink.appendChild(badge);
+  }
 
-
-    // Lyssnar efter klick på varukorgsikonen
+    // Lyssnar efter klick på varukorgsikonen när användaren använder knappen 
     cartIconLink.addEventListener("click", (e) => {
       e.preventDefault();   // Hindrar länken från att hoppa till produkter.html
       openCart();   // Öppnar istället varukorgens sidopanel
