@@ -42,3 +42,5 @@ function initCart() {
     }); // Avslutar klick-lyssnaren
   } // Avslutar if-satsen 
 } // Avslutar hela initCart-funktionen
+
+
