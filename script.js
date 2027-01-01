@@ -144,3 +144,14 @@ function updateCartUI() {
   const totalEl = document.getElementById("cartTotal");
   const shippingEl = document.getElementById("freeShippingMsg");
 
+// Räknar ihop totalt antal varor och totalpris i hela varukorgen
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  // Uppdaterar siffran på varukorgsikonen (göms om varukorgen är tom)
+  if (badge) {
+    badge.textContent = totalQty;
+    badge.style.display = totalQty > 0 ? "flex" : "none";
+  }
+
+  if (!itemsContainer) return; // Avbryter om varukorgspanelen inte finns på sidan
