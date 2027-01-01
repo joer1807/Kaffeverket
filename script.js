@@ -44,5 +44,31 @@ function initCart() {
 } // Avslutar hela initCart-funktionen
 
 //öppnar och stänger varukorgen. HTML-sidopanel- lägger en gång här och
-//inte i alla HTML filer. 
+//inte i alla HTML filer.När init CART körs så slås HTML child på automatiskt. 
+
+// Skapar HTML för sidopanelen och den mörka bakgrunden
+  const drawerHTML = `
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <aside id="cartDrawer" class="cart-drawer" aria-label="Din varukorg">
+      <div class="cart-drawer-header">
+        <h2>Din varukorg</h2>
+        <button type="button" id="closeCartBtn" class="close-cart-btn" aria-label="Stäng varukorg">&times;</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-drawer-footer">
+        <p class="cart-total">Totalt: <strong id="cartTotal">0 kr</strong></p>
+        <p id="freeShippingMsg" class="free-shipping-msg"></p>
+        <button type="button" id="checkoutBtn" class="btn-hero checkout-btn">Slutför köp</button>
+      </div>
+    </aside>
+  `;
+  document.body.insertAdjacentHTML("beforeend", drawerHTML);
+
+
+// stänger varukorgen vid klick på krysset 
+document.getElementById("closeCartBTN").addEventListener("click", closeCart);
+document.getElementById("cartOverlay").addEventListener("click", closeCart);
+
+
+
 
