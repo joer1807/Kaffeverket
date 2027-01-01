@@ -104,3 +104,22 @@ function initCart() {
 
 //lägger till en vara i varukorgen eller ökar på om redan finns
  
+function addToCart(name, price) {
+  const existing = cart.find((item) => item.name === name); // Letar om varan redan finns i varukorgen
+  if (existing) {
+    existing.qty += 1; // Om den finns, öka antalet (qty) med 1
+  } else {
+    cart.push({ name, price, qty: 1 }); // Om det är en ny vara, lägg till den som ett objekt i listan
+  }
+  saveCart(); // Sparar varukorgen i webbläsaren
+}
+
+// Ändrar antalet av en vara eller tar bort den helt om antalet blir 0
+function changeQty(index, delta) {
+  if (!cart[index]) return;
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1); // Tar bort produkten ur listan om antalet är 0 eller mindre
+  }
+  saveCart(); // Sparar och uppdaterar varukorgen
+}
