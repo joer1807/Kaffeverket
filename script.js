@@ -20,7 +20,7 @@ function saveCart() {
   updateCartUI(); // Uppdaterar varukorgen på skärmen så att siffror och produkter stämmer direkt
 }
 
-// Skapar räknaren på varukorgsikonen och aktiverar klick-funktionen
+// Skapar räknaren på varukorgsikonen, sidopanelen och aktiverar alla klick-funktioner
 function initCart() {
   // Letar upp varukorgsikonen i headern via dess aria-label
   const cartIconLink = document.querySelector('a[aria-label="Varukorg"]');
@@ -40,13 +40,10 @@ function initCart() {
       e.preventDefault(); // Hindrar länkens standardbeteende (t.ex. omladdning eller att hoppa till en annan sida)
       openCart(); // Anropar funktionen openCart() som öppnar varukorgens sidopanel
     }); // Avslutar klick-lyssnaren
-  } // Avslutar if-satsen 
-} // Avslutar hela initCart-funktionen
+  } // Avslutar if-satsen (OBS: initCart fortsätter nedan!)
 
-//öppnar och stänger varukorgen. HTML-sidopanel- lägger en gång här och
-//inte i alla HTML filer.När init CART körs så slås HTML child på automatiskt. 
-
-// Skapar HTML för sidopanelen och den mörka bakgrunden
+  // Skapar HTML för sidopanelen en gång här i JS i stället för i alla HTML-filer.
+  // När initCart körs läggs panelen till automatiskt på sidan.
   const drawerHTML = `
     <div id="cartOverlay" class="cart-overlay"></div>
     <aside id="cartDrawer" class="cart-drawer" aria-label="Din varukorg">
@@ -64,31 +61,45 @@ function initCart() {
   `;
   document.body.insertAdjacentHTML("beforeend", drawerHTML);
 
+  // Stänger varukorgen vid klick på krysset eller den mörka bakgrunden 
+  document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+  document.getElementById("cartOverlay").addEventListener("click", closeCart);
 
-// stänger varukorgen vid klick på krysset 
-document.getElementById("closeCartBTN").addEventListener("click", closeCart);
-document.getElementById("cartOverlay").addEventListener("click", closeCart);
-
-//plus och minusknapparna innuti varukorgen 
-document.getElementById("cartItems").addEventlisterner("click", (e)=> {
-const btn = e.target.closest("button[data-action]"); //kollar vad anv tryckte på
-if (!btn) return;  //om anv trycker annanstans, avbryts functionen. 
-const index = Number(btn.dataset.index); //läser av index varan, vilken vara 
-    const delta = btn.dataset.action === "increase" ? 1 : -1;  //svår!!! öka eller minska, förändring + 1 eller -1. 
-    changeQty(index, delta); //den här skickar med vilken vara + 1 eller-1 till varukorgen. 
+  // Plus- och minusknapparna inuti varukorgen 
+  document.getElementById("cartItems").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]"); // Kollar om användaren tryckte på en plus- eller minusknapp
+    if (!btn) return; // Om användaren tryckte någon annanstans avbryts funktionen
+    const index = Number(btn.dataset.index); // Läser av indexet för att veta vilken vara i listan som ska ändras
+    const delta = btn.dataset.action === "increase" ? 1 : -1; // Om knappen är "increase" blir förändringen +1, annars -1
+    changeQty(index, delta); // Skickar med vilken vara och förändringen (+1 eller -1) till changeQty
   });
 
-  //slutför köp- knappen kommer här 
+  // Slutför köp-knappen
+  document.getElementById("checkoutBtn").addEventListener("click", () => {
+    if (cart.length === 0) return; // Avbryter om varukorgen är tom
+    alert("Tack för din beställning hos Kaffeverket! (demoköp i skoluppgift!)"); // Popup vid köp
+    cart = []; // Tömmer varukorgslistan (arrayen)
+    saveCart(); // Sparar den tomma varukorgen i localStorage och uppdaterar skärmen
+    closeCart(); // Stänger sidopanelen
+  });
 
-  document.getElementById("checkoutBtn").addEventListener("click" , () => {
-if (cart.length === 0) return; //om korgen är noll. 
-alert("Tck för din beställning hos Kaffeverket! (demoköp i skoluppgift!)");
-// popup vid köp
-cart = []; // en array för att samla anv inkorg
-saveCart(); //sparar en plats där allt landar
-closeCart(); //stänger
-});
-  
+  // Kopplar alla "Lägg i varukorg"-knappar på sidan
+  document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const name = btn.dataset.name;
+      const price = Number(btn.dataset.price);
 
+      // Säkerhetskoll utifall en knapp saknar namn eller giltigt pris
+      if (!name || isNaN(price)) return;
 
+      addToCart(name, price);
+      openCart();
+    });
+  });
 
+  // Ritar ut varukorgen direkt när sidan laddas
+  updateCartUI();
+} // Här avslutas hela initCart-funktionen!!!!!!!!!!!!!
+//:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::://
+
+//lägger till en vara i varukorgen eller ökar på om redan finns
