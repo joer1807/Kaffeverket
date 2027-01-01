@@ -43,4 +43,6 @@ function initCart() {
   } // Avslutar if-satsen 
 } // Avslutar hela initCart-funktionen
 
+//öppnar och stänger varukorgen. HTML-sidopanel- lägger en gång här och
+//inte i alla HTML filer. 
 
