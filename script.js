@@ -155,3 +155,30 @@ function updateCartUI() {
   }
 
   if (!itemsContainer) return; // Avbryter om varukorgspanelen inte finns på sidan
+
+  //om finns varor i korgen, ritar ut via HTML; 
+
+  // Ritar ut innehållet i varukorgen (antingen "tom" eller en lista med varor)
+  if (cart.length === 0) {
+    itemsContainer.innerHTML = `<p class="empty-cart">Din varukorg är tom just nu.</p>`;
+  } else {
+    itemsContainer.innerHTML = cart
+      .map(
+        (item, index) => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <p>${item.price} kr / st</p>
+          </div>
+          <div class="cart-qty-controls">
+            <button type="button" data-action="decrease" data-index="${index}" aria-label="Minska antal">&minus;</button>
+            <span>${item.qty}</span>
+            <button type="button" data-action="increase" data-index="${index}" aria-label="Öka antal">+</button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+//totalsumman längst ner i korgen ritas ut. 
