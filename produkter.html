@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="sv">
 
-<!-- =========================================================
+<!-- 
      HEAD: Sidans inställningar, titel i webbläsarfliken & CSS
-     ========================================================= -->
+     -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,16 +13,16 @@
 
 <body>
 
-  <!-- =========================================================
-       1. TOPPBAR: Informationsremsan längst upp på sidan
-       ========================================================= -->
+  <!-- 
+       1. TOPPBAR: Informationsremsan längst upp på sidan  -->
+       
   <div class="topbar">
     <p>Fri frakt på beställningar på över 499kr</p>
   </div>
 
-  <!-- =========================================================
-       2. HEADER: Logotyp, huvudmeny, ikoner och mobilknapp
-       ========================================================= -->
+  <!-- 
+       2. HEADER: Logotyp, huvudmeny, ikoner och mobilknapp   -->
+       
   <header class="site-header">
     <!-- Logga som länkar tillbaka till startsidan -->
     <a href="index.html" class="logo">
@@ -60,9 +60,9 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       3. MAIN: Huvudinnehållet på produktkatalog-sidan
-       ========================================================= -->
+  <!-- 
+       3. MAIN: Huvudinnehållet på produktkatalog-sidan -->
+       
   <main class="catalog-page">
 
     <!-- Introduktionsrubrik överst på katalogsidan -->
@@ -79,7 +79,7 @@
 
         <!-- Produkt 3: Bryggkaffe -->
         <article class="product-card">
-          <a href="produkt-3.html">
+          <a href="produkt-3.html" class="product-card-link">
             <picture>
               <source srcset="images/prod3.webp" type="image/webp">
               <img src="images/prod3.jpg" alt="Bryggkaffe">
@@ -88,31 +88,37 @@
               <h3>Bryggkaffe</h3>
               <p class="product-desc">Mellanrostat och välbalanserat bryggkaffe för en mjuk och fyllig kopp.</p>
               <p class="product-price">119 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-3.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Bryggkaffe" data-price="119">Lägg i varukorg</button>
+          </div>
         </article>
 
         <!-- Produkt 6: Nespressokaffe -->
         <article class="product-card">
-          <a href="produkt-6.html">
+          <a href="produkt-6.html" class="product-card-link">
             <picture>
-              <source srcset="images/prod6.webP" type="image/webp">
+              <source srcset="images/prod6.webp" type="image/webp">
               <img src="images/prod6.jpg" alt="Nespressokaffe i kapslar">
             </picture>
             <div class="product-info">
               <h3>Nespressokaffe</h3>
               <p class="product-desc">Fylligt och intensivt kaffe i praktiska kapslar kompatibla med Nespressomaskin.</p>
               <p class="product-price">99 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-6.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Nespressokaffe" data-price="99">Lägg i varukorg</button>
+          </div>
         </article>
 
       </div>
     </section>
 
-    <!-- KATEGORI 2: TE (teburk & tepåsar) -->
+       <!-- KATEGORI 2: TE (teburk & tepåsar) -->
     <section id="te" class="catalog-section">
       <h2>Te</h2>
 
@@ -120,7 +126,7 @@
 
         <!-- Produkt 7: Teburk -->
         <article class="product-card">
-          <a href="produkt-7.html">
+          <a href="produkt-7.html" class="product-card-link">
             <picture>
               <source srcset="images/teburkfrilagda.webp" type="image/webp">
               <img src="images/teburkfrilagda.png" alt="Ekologiskt löste i plåtburk">
@@ -129,14 +135,17 @@
               <h3>Ekologiskt Löste i Plåtburk</h3>
               <p class="product-desc">Aromatiskt handplockat löste förvarat i en återanvändbar plåtburk.</p>
               <p class="product-price">129 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-7.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Ekologiskt Löste i Plåtburk" data-price="129">Lägg i varukorg</button>
+          </div>
         </article>
 
         <!-- Produkt 8: Tepåsar -->
         <article class="product-card">
-          <a href="produkt-8.html">
+          <a href="produkt-8.html" class="product-card-link">
             <picture>
               <source srcset="images/tepåsarfrilagda.webp" type="image/webp">
               <img src="images/tepåsarfrilagd.png" alt="Ekologiska tepåsar med frukt och örter">
@@ -145,9 +154,12 @@
               <h3>Ekologiskt Frukt- &amp; Örtte</h3>
               <p class="product-desc">Smakrika och värmande tepåsar utan konstgjorda aromer – 20 påsar.</p>
               <p class="product-price">89 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-8.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Ekologiskt Frukt- & Örtte" data-price="89">Lägg i varukorg</button>
+          </div>
         </article>
 
       </div>
@@ -161,7 +173,7 @@
 
         <!-- Produkt 1: Nespressomaskin -->
         <article class="product-card">
-          <a href="produkt-1.html">
+          <a href="produkt-1.html" class="product-card-link">
             <picture>
               <source srcset="images/prod1.webp" type="image/webp">
               <img src="images/prod1.jpg" alt="Nespressomaskin">
@@ -170,14 +182,17 @@
               <h3>Nespressomaskin</h3>
               <p class="product-desc">Kompakt och smidig nespressomaskin för fyllig espresso med ett knapptryck.</p>
               <p class="product-price">1 499 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-1.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Nespressomaskin" data-price="1499">Lägg i varukorg</button>
+          </div>
         </article>
 
         <!-- Produkt 2: Kaffebryggare i glas -->
         <article class="product-card">
-          <a href="produkt-2.html">
+          <a href="produkt-2.html" class="product-card-link">
             <picture>
               <source srcset="images/prod2.webp" type="image/webp">
               <img src="images/prod2.jpg" alt="Kaffebryggare i glas">
@@ -186,14 +201,17 @@
               <h3>Kaffebryggare i glas</h3>
               <p class="product-desc">Stilren kaffebryggare i värmetåligt glas för ren och fyllig bryggning.</p>
               <p class="product-price">349 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-2.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Kaffebryggare i glas" data-price="349">Lägg i varukorg</button>
+          </div>
         </article>
 
         <!-- Produkt 4: Kaffediffuser -->
         <article class="product-card">
-          <a href="produkt-4.html">
+          <a href="produkt-4.html" class="product-card-link">
             <picture>
               <source srcset="images/prod4.webp" type="image/webp">
               <img src="images/prod4.jpg" alt="Kaffediffuser med doftstickor">
@@ -202,14 +220,17 @@
               <h3>Kaffediffuser</h3>
               <p class="product-desc">Stilren doftspridare med doftstickor som fyller hemmet med varm doft av nyrostat kaffe.</p>
               <p class="product-price">229 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-4.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Kaffediffuser" data-price="229">Lägg i varukorg</button>
+          </div>
         </article>
 
         <!-- Produkt 5: Mjölkskummare -->
         <article class="product-card">
-          <a href="produkt-5.html">
+          <a href="produkt-5.html" class="product-card-link">
             <picture>
               <source srcset="images/prod5.webp" type="image/webp">
               <img src="images/prod5.jpg" alt="Mjölkskummare">
@@ -218,9 +239,12 @@
               <h3>Mjölkskummare</h3>
               <p class="product-desc">Vispar silkeslent och krämigt mjölkskum till latte och cappuccino på några sekunder.</p>
               <p class="product-price">249 kr</p>
-              <span class="btn-card">Visa produkt</span>
             </div>
           </a>
+          <div class="product-card-actions">
+            <a href="produkt-5.html" class="btn-outline">Visa produkt</a>
+            <button type="button" class="btn-card add-to-cart-btn" data-name="Mjölkskummare" data-price="249">Lägg i varukorg</button>
+          </div>
         </article>
 
       </div>
@@ -228,9 +252,9 @@
 
   </main>
 
-  <!-- =========================================================
-       4. FOOTER: Sidfot med logga, snabblänkar, kundservice & socialt
-       ========================================================= -->
+  <!-- 
+       4. FOOTER: Sidfot med logga, snabblänkar, kundservice & socialt -->
+      
   <footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -271,9 +295,9 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       5. JAVASCRIPT: Kopplar in hamburgermenyn
-       ========================================================= -->
+  <!-- 
+       5. JAVASCRIPT: Kopplar in hamburgermenyn och varukorgen  -->
+        
   <script src="script.js" defer></script>
 
 </body>
