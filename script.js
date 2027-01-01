@@ -182,3 +182,19 @@ function updateCartUI() {
   }
 
 //totalsumman längst ner i korgen ritas ut. 
+
+// Skriver ut totalsumman längst ner i varukorgen
+  totalEl.textContent = `${totalPrice} kr`;
+
+  // Visar meddelande om hur mycket som är kvar till fri frakt (499 kr)
+  if (totalPrice >= 499) {
+    shippingEl.textContent = "Grattis! Du har uppnått fri frakt (över 499 kr).";
+  } else if (totalPrice > 0) {
+    shippingEl.textContent = `Handla för ${499 - totalPrice} kr till för fri frakt.`;
+  } else {
+    shippingEl.textContent = "";
+  }
+}
+
+// Startar hela varukorgen när sidan laddas
+initCart();
