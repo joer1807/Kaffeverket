@@ -1,6 +1,6 @@
 "use strict";
 
-// HAMBURGERMENY, öppna stänger.  
+// 1. HAMBURGERMENY - Öppnar och stänger menyn
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
 
@@ -11,30 +11,34 @@ if (menuToggle && siteNav) {
 }
 
 // 2. VARUKORGEN
-let cart = JSON.parse(localStorage.getItem("kaffeverketCart")) || [];   //hömtar och spara varukorgen i minnet och gör om texten till json//
+// Hämtar sparad varukorg från webbläsarens minne (localStorage) och gör om textsträngen till en JavaScript-array (eller skapar en tom array om inget finns sparat)
+let cart = JSON.parse(localStorage.getItem("kaffeverketCart")) || [];
 
-function saveCart() {  //sparar i webbläsaren om ngt ändras i varukorgen//
-  localStorage.setItem("kaffeverketCart", JSON.stringify(cart));
-  updateCartUI();   // Uppdaterar varukorgen på skärmen så att siffror och produkter stämmer direkt
+// Sparar varukorgen i webbläsaren när något ändras
+function saveCart() {
+  localStorage.setItem("kaffeverketCart", JSON.stringify(cart)); // Gör om arrayen till en JSON-textsträng och sparar den
+  updateCartUI(); // Uppdaterar varukorgen på skärmen så att siffror och produkter stämmer direkt
 }
 
-// Skapar varukorgspanelen och räknaren på ikonen automatiskt på alla sidor
-function initCart() {       // Letar upp varukorgsikonen i headern via dess aria-label//
+// Skapar räknaren på varukorgsikonen och aktiverar klick-funktionen
+function initCart() {
+  // Letar upp varukorgsikonen i headern via dess aria-label
   const cartIconLink = document.querySelector('a[aria-label="Varukorg"]');
-  if (cartIconLink) {   // Om ikonen hittas på sidan//
-    cartIconLink.style.position = "relative";    // Gör ikonen till referenspunkt så att siffran kan placeras i övre högra hörnet//
-    const badge = document.createElement("span");   // Skapar en liten rund bricka (<span>) som visar antal varor i varukorgen//
-    badge.id = "cartCount";    // Lägger in räknebrickan inuti varukorgslänken//
-    badge.className = "cart-badge";
-    badge.textContent = "0";
-    cartIconLink.appendChild(badge);
-  }
 
-    // Lyssnar efter klick på varukorgsikonen när användaren använder knappen 
+  // Om ikonen hittas på sidan körs koden nedan (annars hoppas den över)
+  if (cartIconLink) {
+    cartIconLink.style.position = "relative"; // Ändrar CSS till relative så att siffran kan placeras i förhållande till ikonen (t.ex. övre högra hörnet)
+    
+    const badge = document.createElement("span"); // Skapar ett nytt HTML-element (<span>) i minnet som ska visa antalet varor
+    badge.id = "cartCount"; // Ger <span>-elementet ett ID så att annan kod enkelt kan hitta och uppdatera siffran
+    badge.className = "cart-badge"; // Ger elementet en CSS-klass för styling
+    badge.textContent = "0"; // Sätter startvärdet inuti brickan till 0
+    cartIconLink.appendChild(badge); // Lägger in räknebrickan inuti varukorgslänken så att den syns på webbsidan
+
+    // Lyssnar efter klick på varukorgsikonen
     cartIconLink.addEventListener("click", (e) => {
-      e.preventDefault();   // Hindrar länken från att hoppa till produkter.html
-      openCart();   // Öppnar istället varukorgens sidopanel
-    });
-  }
-
-  
+      e.preventDefault(); // Hindrar länkens standardbeteende (t.ex. omladdning eller att hoppa till en annan sida)
+      openCart(); // Anropar funktionen openCart() som öppnar varukorgens sidopanel
+    }); // Avslutar klick-lyssnaren
+  } // Avslutar if-satsen 
+} // Avslutar hela initCart-funktionen
