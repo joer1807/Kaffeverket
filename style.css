@@ -602,9 +602,17 @@ line-height: 1.5;
   object-fit: cover;
   object-position: center;
 }
-/* Gör så att frilagda bilder (teburkar & tepåsar) aldrig kapas i kanterna */
-.product-card img[src*="teburk"], /*alla bilder vars namn heter..*/
-.product-card img[src*="tepåsar"],
+/* Gör bakgrunden vit på ramen runt frilagda bilder så den smälter ihop med bilden och kortet */
+.product-card picture:has(img[src*="teburk"]),
+.product-card picture:has(img[src*="tepåsar"]),
+.product-detail-img picture:has(img[src*="teburk"]),
+.product-detail-img picture:has(img[src*="tepåsar"]) {
+  background-color: #FFFFFF;
+}
+
+/* Skalar ner bilden så hela teburken/tepåsarna syns utan beskärning */
+.product-card img[src*="teburk"],
+.product-card img[src*="tepåsar"],  /*letar efter alla img med namnet...*/
 .product-detail-img img[src*="teburk"],
 .product-detail-img img[src*="tepåsar"] {
   object-fit: contain;
