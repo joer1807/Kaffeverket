@@ -78,5 +78,17 @@ const index = Number(btn.dataset.index); //läser av index varan, vilken vara
     changeQty(index, delta); //den här skickar med vilken vara + 1 eller-1 till varukorgen. 
   });
 
+  //slutför köp- knappen kommer här 
+
+  document.getElementById("checkoutBtn").addEventListener("click" , () => {
+if (cart.length === 0) return; //om korgen är noll. 
+alert("Tck för din beställning hos Kaffeverket! (demoköp i skoluppgift!)");
+// popup vid köp
+cart = []; // en array för att samla anv inkorg
+saveCart(); //sparar en plats där allt landar
+closeCart(); //stänger
+});
+  
+
 
 
