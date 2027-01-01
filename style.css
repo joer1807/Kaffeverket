@@ -403,7 +403,7 @@ line-height: 1.5;
 /*css för produkter.html sidan*/
 /* ===================================================
    PRODUKTKATALOG (produkter.html)
-   =================================================== */
+    */
 .catalog-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -443,6 +443,8 @@ line-height: 1.5;
   border: 1px solid #E5DDD0;
   border-radius: 10px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -451,20 +453,30 @@ line-height: 1.5;
   box-shadow: 0 8px 20px rgba(43, 33, 24, 0.08);
 }
 
-.product-card a {
+/* Gäller BARA själva produktlänken (bild + text), inte knapparna längst ner */
+.product-card-link {
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex-grow: 1;
+}
+
+/* Håller bilden i ett fast format så den aldrig blir för hög */
+.product-card picture {
+  display: block;
+  width: 100%;
+  height: 220px; /* Fast höjd som gör alla produktbilder exakt lika stora */
+  overflow: hidden;
+  background-color: #F7F1E8;
 }
 
 .product-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  background-color: #F7F1E8;
 }
+
 
 .product-info {
   padding: 20px;
@@ -500,6 +512,49 @@ line-height: 1.5;
   border-radius: 4px;
   font-size: 0.95rem;
   font-weight: bold;
+}
+
+/* Behållare för de två knapparna längst ner i produktkortet */
+.product-card-actions {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Styling för "Visa produkt" (.btn-outline) */
+.btn-outline {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: transparent;
+  color: #6B7356;              
+  border: 1.5px solid #6B7356; 
+  padding: 9px 16px;
+  border-radius: 4px;          /* Samma rundning som .btn-card */
+  font-family: georgia, serif;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: #6B7356;
+  color: #F7F1E8;              /* Varm beige text vid hover */
+}
+
+/* Styling för "Lägg i varukorg" (.add-to-cart-btn) */
+.add-to-cart-btn {
+  width: 100%;
+  border: none;
+  font-family: georgia, serif;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #585f46;   
 }
 
 
