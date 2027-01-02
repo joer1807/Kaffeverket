@@ -157,6 +157,14 @@ img {
   padding: 36px 24px; /*inre sidan marginal luft*/
 }
 
+/*texten inuti rutan kommer här */
+.home-about-conten hs {
+  font-size: 1.6rem; /*strl på rubriken här*/
+  margin-bottom: 14px;  /*avstånd brödtexten*/
+  color: #2B2118; /* Mörkbrun textfärg */
+}
+
+
 /*---------------------------------------------------*/
 /* klassen benefit raden root */
 .benefits { 
