@@ -141,7 +141,11 @@ img {
 
 /*kort om företaget på index.html men knapp*/
 
-
+/*yttre boxen med luft runomkring, texten centrerad. */
+.home-about {
+  padding: 16px 24px 56px; 
+  text-align: center;   /* Centrerar rubrik, brödtext och knapp */
+}
 
 /*---------------------------------------------------*/
 /* klassen benefit raden root */
