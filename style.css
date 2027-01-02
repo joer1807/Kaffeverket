@@ -589,8 +589,7 @@ line-height: 1.5;
 .product-detail-img picture {
   display: block;
   width: 100%;
-  max-width: 440px;
-  aspect-ratio: 4 / 5;
+  max-width: 460px;
   border-radius: 12px;
   overflow: hidden;
   background-color: #FFFFFF;
@@ -598,10 +597,10 @@ line-height: 1.5;
 
 .product-detail-img img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
+  display: block;
 }
+
 /* Gör bakgrunden vit på ramen runt frilagda bilder så den smälter ihop med bilden och kortet */
 .product-card picture:has(img[src*="teburk"]),
 .product-card picture:has(img[src*="tepåsar"]),
