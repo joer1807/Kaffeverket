@@ -143,6 +143,7 @@ img {
 
 /*yttre boxen med luft runomkring, texten centrerad. */
 .home-about {
+  width: 100%; /* rutan centreras*/
   padding: 16px 24px 56px; 
   text-align: center;   /* Centrerar rubrik, brödtext och knapp */
 }
