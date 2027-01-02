@@ -164,6 +164,21 @@ img {
   color: #2B2118; /* Mörkbrun textfärg */
 }
 
+/* texten som beskriver företaget kort*/
+.home-about-content p {
+  font-size: 1rem; /* Standardstorlek för god läsbarhet */
+  line-height: 1.6; /* Extra radavstånd så texten blir luftig */
+  margin-bottom: 24px; /* Avstånd ner till knappen */
+  color: #2B2118; /* Mörkbrun textfärg */
+}
+
+/* Anpassar knappen "Läs mer om oss" inuti just den här rutan */
+.home-about-content .btn-outline {
+  display: inline-block; /* Gör att knappen bara blir så bred som texten kräver */
+  width: auto; /* Återställer bredden (eftersom den är 100% i produktkorten) */
+  padding: 10px 28px; /* Ger knappen luftig stoppning på sidorna */
+}
+
 
 /*---------------------------------------------------*/
 /* klassen benefit raden root */
