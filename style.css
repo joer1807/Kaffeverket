@@ -147,6 +147,16 @@ img {
   text-align: center;   /* Centrerar rubrik, brödtext och knapp */
 }
 
+/*här kommer inforutan, lättläst*/
+.home-about-content {
+  max-width: 680px;
+  margin: 0 auto; /*centrerar rutan på hela sidan */
+  background-color: #EFE6D8; /* Samma varma, ljusbeige ton som i footern */ ;
+  border: 1px solid #D8CFC2; /*tunn ram runt*/
+  border-radius: 12px; /*rundar hörnen lite, smälter in*/
+  padding: 36px 24px; /*inre sidan marginal luft*/
+}
+
 /*---------------------------------------------------*/
 /* klassen benefit raden root */
 .benefits { 
